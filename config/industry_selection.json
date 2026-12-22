@@ -1,0 +1,41 @@
+{
+  "model_type": "TABULAR_ML",
+  "industry": "retail_banking",
+  "label": "Retail Banking",
+  "source": "explicit (--industry / config)",
+  "mode": "auto",
+  "columns_hash": "47cad4e517eec146",
+  "suggestions": [
+    {
+      "industry": "dating_matrimonial_apps",
+      "label": "Dating Matrimonial Apps",
+      "score": 2.0,
+      "confidence_pct": 36.0
+    },
+    {
+      "industry": "retail_banking",
+      "label": "Retail Banking",
+      "score": 1.367,
+      "confidence_pct": 25.0
+    },
+    {
+      "industry": "credit_lending",
+      "label": "Credit Lending",
+      "score": 1.11,
+      "confidence_pct": 20.0
+    },
+    {
+      "industry": "hr_recruitment",
+      "label": "Hr Recruitment",
+      "score": 0.667,
+      "confidence_pct": 12.0
+    },
+    {
+      "industry": "cosmetics_beauty_tech",
+      "label": "Cosmetics Beauty Tech",
+      "score": 0.667,
+      "confidence_pct": 12.0
+    }
+  ],
+  "governance_applied": true
+}

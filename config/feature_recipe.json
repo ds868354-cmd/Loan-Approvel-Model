@@ -1,0 +1,463 @@
+{
+  "target_col": "target_loan_approved",
+  "task": "classification",
+  "model_family": "TABULAR_ML",
+  "numeric_cols": [
+    "age",
+    "annual_income",
+    "credit_score",
+    "account_balance",
+    "annual_income__log1p",
+    "education__ord",
+    "credit_score_is_missing"
+  ],
+  "categorical_cols": [
+    "city"
+  ],
+  "feature_names": [
+    "age",
+    "annual_income",
+    "credit_score",
+    "account_balance",
+    "annual_income__log1p",
+    "education__ord",
+    "credit_score_is_missing",
+    "city=bangalore",
+    "city=delhi",
+    "city=jaipur",
+    "city=mumbai",
+    "city=pune",
+    "city=None"
+  ],
+  "class_names": null,
+  "impute_medians": [
+    35.05055618286133,
+    36573.6015625,
+    575.0,
+    50039.333984375,
+    10.507109332116318,
+    5.0,
+    0.0
+  ],
+  "outlier_bounds": null,
+  "winsorize_caps": null,
+  "scaling_audit": {
+    "method": "standard",
+    "requested": "standard",
+    "reason": "configured",
+    "ann_scaling_mode": null,
+    "n_numeric_in": 7,
+    "n_numeric_out": 7,
+    "ann_guard_upgrade": false,
+    "trigger": null,
+    "triggered_by": [],
+    "trigger_summary": null,
+    "winsorize_strict": false,
+    "percentile_winsor": null,
+    "missing_indicator_columns": [],
+    "missing_indicator_min_rate": null,
+    "scaled_columns": null,
+    "unscaled_discrete_columns": null,
+    "fit_scope": {
+      "fit_rows": 318500,
+      "fit_split": "train",
+      "val_test_rows_used_for_fit": 0
+    }
+  },
+  "scale_recipe": {
+    "method": "standard",
+    "mean_": [
+      35.6177625756977,
+      61196.2602128911,
+      574.738398744113,
+      50025.58224000931,
+      10.531832780715568,
+      4.999105180533752,
+      0.06998430141287285
+    ],
+    "scale_": [
+      14.799804398517331,
+      141082.22783453864,
+      153.136444647887,
+      19811.28793740787,
+      0.8376184830545309,
+      1.525178266315387,
+      0.2551205577153792
+    ]
+  },
+  "missing_indicator": null,
+  "label_noise_filter": null,
+  "encode_recipe": {
+    "categorical_cols": [
+      "city"
+    ],
+    "encoders": {
+      "onehot_categories": [
+        [
+          "bangalore",
+          "delhi",
+          "jaipur",
+          "mumbai",
+          "pune",
+          null
+        ]
+      ],
+      "onehot_columns": [
+        "city"
+      ]
+    }
+  },
+  "custom_formulas": null,
+  "smote_applied": false,
+  "applied_pipeline_steps": [
+    {
+      "step": "FeatureExpansion",
+      "params": {
+        "derived_columns": [
+          "annual_income__log1p",
+          "education__ord",
+          "credit_score_is_missing"
+        ],
+        "onehot_columns": [
+          "city"
+        ]
+      }
+    },
+    {
+      "step": "Imputation",
+      "params": {
+        "method": "median",
+        "columns": [
+          "age",
+          "annual_income",
+          "credit_score",
+          "account_balance",
+          "annual_income__log1p",
+          "education__ord",
+          "credit_score_is_missing"
+        ],
+        "medians": [
+          35.05055618286133,
+          36573.6015625,
+          575.0,
+          50039.333984375,
+          10.507109332116318,
+          5.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "step": "RowPreservingClip",
+      "params": {
+        "method": "percentile",
+        "lower_percentile": 0.5,
+        "upper_percentile": 99.5,
+        "applies_to": [
+          "knn",
+          "logistic_regression",
+          "svm"
+        ],
+        "raw_for": [
+          "decision_tree",
+          "gradient_boosting",
+          "lightgbm",
+          "naive_bayes",
+          "random_forest",
+          "xgboost"
+        ],
+        "columns_clipped": [
+          "age",
+          "annual_income",
+          "credit_score",
+          "account_balance",
+          "annual_income__log1p"
+        ],
+        "bounds": [
+          {
+            "lower": 0.751601407527925,
+            "upper": 150.0
+          },
+          {
+            "lower": 4715.252426757813,
+            "upper": 1690008.359375016
+          },
+          {
+            "lower": 303.0,
+            "upper": 847.0
+          },
+          {
+            "lower": -1533.8372454833973,
+            "upper": 101417.44167968753
+          },
+          {
+            "lower": 8.458769785609967,
+            "upper": 14.340244108809047
+          },
+          {
+            "lower": -1e+300,
+            "upper": 1e+300
+          },
+          {
+            "lower": -1e+300,
+            "upper": 1e+300
+          }
+        ],
+        "fit_rows": 318500,
+        "fit_split": "train",
+        "rows_dropped": 0
+      }
+    },
+    {
+      "step": "Scaling",
+      "params": {
+        "method": "standard",
+        "reason": "configured",
+        "trigger": null,
+        "fit_rows": 318500,
+        "fit_split": "train"
+      }
+    },
+    {
+      "step": "OneHotCategorical",
+      "params": {
+        "columns": [
+          "city"
+        ]
+      }
+    }
+  ],
+  "derived_features": [
+    {
+      "type": "log1p",
+      "source": "annual_income",
+      "out": "annual_income__log1p"
+    },
+    {
+      "type": "ordinal",
+      "source": "education",
+      "out": "education__ord",
+      "map": {
+        "bachelors": 5.0,
+        "high school": 2.0,
+        "masters": 6.0,
+        "phd": 7.0
+      }
+    },
+    {
+      "type": "missing_flag",
+      "source": "credit_score",
+      "out": "credit_score_is_missing",
+      "kind": "numeric"
+    }
+  ],
+  "input_repair": {
+    "normalize": {
+      "useless_id": "casefold",
+      "constant_col": "casefold",
+      "city": "casefold",
+      "education": "casefold"
+    }
+  },
+  "feature_expansion_report": {
+    "numeric": [
+      {
+        "col": "age",
+        "variance": 295.577374,
+        "skew": 4.378754,
+        "min": -22.953232,
+        "n_unique": 290141,
+        "abs_corr": 0.002183,
+        "log1p_candidate": false,
+        "high_impact": true
+      },
+      {
+        "col": "annual_income",
+        "variance": 123594695781.66304,
+        "skew": 28.532083,
+        "min": 1234.244873,
+        "n_unique": 294829,
+        "abs_corr": 0.00271,
+        "log1p_candidate": true,
+        "high_impact": true
+      },
+      {
+        "col": "credit_score",
+        "variance": 25224.244107,
+        "skew": -0.003625,
+        "min": 300.0,
+        "n_unique": 550,
+        "abs_corr": 0.691161,
+        "log1p_candidate": false,
+        "high_impact": true
+      },
+      {
+        "col": "account_balance",
+        "variance": 399875611.289642,
+        "skew": -0.004394,
+        "min": -43946.0625,
+        "n_unique": 315526,
+        "abs_corr": 0.000723,
+        "log1p_candidate": false,
+        "high_impact": false
+      }
+    ],
+    "log1p_columns": [
+      "annual_income"
+    ],
+    "high_impact_numeric": [
+      "credit_score",
+      "annual_income",
+      "age"
+    ],
+    "ordinal_columns": [
+      {
+        "col": "education",
+        "vocabulary": "education",
+        "n_levels": 4
+      }
+    ],
+    "target_encoded_columns": [],
+    "frequency_encoded_columns": [],
+    "onehot_columns": [
+      "city"
+    ],
+    "skipped_columns": [],
+    "signal_gated": {
+      "enabled": true,
+      "probe_engine": "lightgbm",
+      "probe_rows": 25000,
+      "top_signal_features": [
+        {
+          "col": "credit_score",
+          "gain_share": 0.8896
+        }
+      ],
+      "excluded_suspected_noise": {
+        "account_balance": "gain not above the random-noise probe columns",
+        "annual_income": "gain not above the random-noise probe columns",
+        "age": "gain not above the random-noise probe columns"
+      },
+      "junk_columns": {},
+      "shadow_gain_share": 0.036544,
+      "top_categorical": null,
+      "n_products": 0,
+      "n_ratios": 0,
+      "n_group_deviations": 0
+    },
+    "missing_flags": {
+      "min_missing_rate": 0.02,
+      "evaluated_columns": [
+        "age",
+        "annual_income",
+        "credit_score",
+        "city",
+        "education"
+      ],
+      "flagged_columns": [
+        "age",
+        "annual_income",
+        "credit_score",
+        "city",
+        "education"
+      ],
+      "duplicate_pattern": {}
+    },
+    "pruned_noise": {
+      "enabled": true,
+      "rule": "drop when gain == 0, or when BOTH the held-out permutation importance (<= max(0.0e+00, best random shadow column)) and the gain (<= best random shadow column) are within the noise range",
+      "probe_engine": "lightgbm",
+      "probe_rows": 25000,
+      "shadow_gain_share": 0.036225,
+      "shadow_permutation_ceiling": 0.00025517,
+      "evaluated": 5,
+      "n_dropped": 4,
+      "dropped": [
+        {
+          "col": "age_is_missing",
+          "gain_share": 0.000373,
+          "permutation_importance": 3.512e-05,
+          "reason": "held-out permutation importance and gain both within the random-noise range"
+        },
+        {
+          "col": "annual_income_is_missing",
+          "gain_share": 0.000703,
+          "permutation_importance": 0.00012517,
+          "reason": "held-out permutation importance and gain both within the random-noise range"
+        },
+        {
+          "col": "city_is_missing",
+          "gain_share": 0.000391,
+          "permutation_importance": -0.00023505,
+          "reason": "held-out permutation importance and gain both within the random-noise range"
+        },
+        {
+          "col": "education_is_missing",
+          "gain_share": 0.00185,
+          "permutation_importance": -0.00024177,
+          "reason": "held-out permutation importance and gain both within the random-noise range"
+        }
+      ],
+      "kept": [
+        {
+          "col": "credit_score_is_missing",
+          "gain_share": 0.04447,
+          "permutation_importance": 0.02741536
+        }
+      ]
+    }
+  },
+  "row_preserving_clip": {
+    "enabled": true,
+    "lower_percentile": 0.5,
+    "upper_percentile": 99.5,
+    "fit_split": "train",
+    "fit_rows": 318500,
+    "rows_dropped": 0,
+    "columns_clipped": [
+      "age",
+      "annual_income",
+      "credit_score",
+      "account_balance",
+      "annual_income__log1p"
+    ],
+    "columns_skipped_discrete": [
+      "education__ord",
+      "credit_score_is_missing"
+    ],
+    "models_clipped": [
+      "knn",
+      "logistic_regression",
+      "svm"
+    ],
+    "models_raw": [
+      "decision_tree",
+      "gradient_boosting",
+      "lightgbm",
+      "naive_bayes",
+      "random_forest",
+      "xgboost"
+    ],
+    "active_for": "random_forest",
+    "applied": false
+  },
+  "robust_objective": {
+    "enabled": true,
+    "task": "classification",
+    "imbalance_ratio": 1.6017,
+    "objective": "cross_entropy_class_weight_balanced"
+  },
+  "ingestion_mode_context": "json_array",
+  "log_transform_target": false,
+  "log_target_pad_frac": 0.0,
+  "weighted_least_squares": {
+    "applied": false,
+    "reason": "not a regression task or weighted_least_squares=False"
+  },
+  "decision_threshold": {
+    "threshold": 0.66,
+    "positive_index": 1,
+    "positive_class": 1.0,
+    "source": "tabular_ml_settings.decision_threshold -> post_fit_advisor:balanced"
+  }
+}

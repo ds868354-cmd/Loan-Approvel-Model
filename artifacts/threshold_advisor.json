@@ -1,0 +1,72 @@
+{
+  "model_type": "TABULAR_ML",
+  "chosen_threshold": 0.66,
+  "source": "post_fit_advisor:balanced",
+  "advisor_ran": true,
+  "mode": "post_fit",
+  "postfit_auto": true,
+  "goal_requested": null,
+  "non_interactive": false,
+  "chosen_goal": "balanced",
+  "postfit": {
+    "goal": "balanced",
+    "option": 2,
+    "threshold": 0.66,
+    "source": "post_fit_advisor:balanced",
+    "how": "menu choice 2",
+    "stats": {
+      "threshold": 0.66,
+      "acc": 0.8968421339065837,
+      "recall": 0.7993982300884955,
+      "precision": 0.9218303534982447,
+      "flagged": 0.33331065728785425
+    },
+    "grid": "np.linspace(0.05, 0.95, 91)",
+    "computed_on": "validation",
+    "n_val": 73499,
+    "model": "random_forest",
+    "threshold_calibrated": 0.66,
+    "calibration": null
+  },
+  "postfit_options": {
+    "1": {
+      "threshold": 0.26,
+      "acc": 0.8838623654743601,
+      "recall": 0.8741946902654867,
+      "precision": 0.8321315452523755,
+      "flagged": 0.403787806636825,
+      "option": 1,
+      "goal": "recall",
+      "metric": "f2",
+      "beta": 2.0,
+      "score": 0.8654452683665317,
+      "guard_met": true
+    },
+    "2": {
+      "threshold": 0.66,
+      "acc": 0.8968421339065837,
+      "recall": 0.7993982300884955,
+      "precision": 0.9218303534982447,
+      "flagged": 0.33331065728785425,
+      "option": 2,
+      "goal": "balanced",
+      "metric": "f1",
+      "beta": 1.0,
+      "score": 0.8562599529839994,
+      "guard_met": true
+    },
+    "3": {
+      "threshold": 0.66,
+      "acc": 0.8968421339065837,
+      "recall": 0.7993982300884955,
+      "precision": 0.9218303534982447,
+      "flagged": 0.33331065728785425,
+      "option": 3,
+      "goal": "precision",
+      "metric": "f05",
+      "beta": 0.5,
+      "score": 0.8944329145609227,
+      "guard_met": true
+    }
+  }
+}

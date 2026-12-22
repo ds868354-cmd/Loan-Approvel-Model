@@ -1,0 +1,10 @@
+industry: "retail_banking"
+drop_sensitive_features: false
+keep_columns: ["age", "credit_score"]
+
+leakage_roc_auc_threshold: 0.95
+
+domain:
+  industry: "retail_banking"
+  drop_sensitive_features: false
+  keep_columns: ["age", "credit_score"]

@@ -1,0 +1,63 @@
+{
+  "status": "PASSED",
+  "per_column": {
+    "age": "PASSED"
+  },
+  "business_justified_accepted": {},
+  "threshold": 0.8,
+  "test_split_disparate_impact": {
+    "age": 0.9838
+  },
+  "reweighing": {
+    "applied": true,
+    "method": "kamiran_calders_inverse_propensity",
+    "strength": 1.0,
+    "columns": {
+      "age": {
+        "kind": "numeric_binned",
+        "groups": {
+          "-22.9532-26.8442": 74052,
+          "26.8442-35.0506": 74051,
+          "35.0506-43.2561": 74051,
+          "43.2561-210": 74052
+        },
+        "weight_min": 0.9961,
+        "weight_max": 1.0049
+      }
+    },
+    "skipped": {},
+    "outcome_basis": "class label",
+    "weight_min": 0.9961,
+    "weight_max": 1.0049,
+    "effective_sample_size_frac": 1.0,
+    "n_rows": 318500,
+    "validation_based": true,
+    "threshold": 0.8,
+    "history": [
+      {
+        "strength": 1.0,
+        "val_min_di": 0.9699,
+        "flagged": [],
+        "val_score": 0.8968
+      }
+    ],
+    "chosen_strength": 1.0,
+    "passed_on_validation": true,
+    "val_min_di_chosen": 0.9699,
+    "group_thresholds": {
+      "applied": false,
+      "base_threshold": 0.66,
+      "target": 0.82,
+      "val_min_di_before": 0.9699,
+      "flagged_before": [],
+      "reason": "no group is below the threshold on the validation split -- nothing to adjust"
+    },
+    "collapse_guard_final": {
+      "ran": true,
+      "collapse_detected": false,
+      "val_flag_rate_before": 0.3333
+    }
+  },
+  "post_process_mitigated": false,
+  "status_detail": "PASSED"
+}

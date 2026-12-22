@@ -1,0 +1,95 @@
+{
+  "generated_utc": "2026-12-22T06:42:24Z",
+  "model_type": "TABULAR_ML",
+  "domain_config": {
+    "path": "/content/domain_config.yaml",
+    "sha256": "c7e7f27344b9bd365e12999143d38d6b1e364b54a0d135c997bb63668b1df53c",
+    "domains": [
+      "healthcare",
+      "finance",
+      "real_estate",
+      "hr",
+      "retail_banking"
+    ],
+    "warnings": [
+      "unknown key 'leakage_roc_auc_threshold' ignored (allowed: ['approved_by', 'auto_drop_sensitive', 'auto_industry_min_confidence', 'business_justified', 'dataset', 'description', 'disable_fallback', 'domain', 'domains', 'drop_sensitive_features', 'extra_sensitive_columns', 'fairness', 'ignore_columns', 'industries', 'industry', 'justification', 'keep_columns', 'keep_sensitive_columns', 'reference', 'sensitive_columns', 'strict_model', 'version', 'whitelist_columns'])"
+    ]
+  },
+  "drop_sensitive_features": {
+    "value": false,
+    "source": "not requested: sensitive columns are kept and audited"
+  },
+  "industry": {
+    "mode": "explicit",
+    "detected": {
+      "industry": "retail_banking",
+      "confident": true,
+      "applied": "retail_banking",
+      "source": "user selection"
+    },
+    "active_domains": [
+      "healthcare",
+      "finance",
+      "real_estate",
+      "hr",
+      "retail_banking"
+    ],
+    "auto_drop_sensitive": false
+  },
+  "dropped_detail": [],
+  "retained_by_keep_sensitive_columns": [],
+  "domain_config_routing": {
+    "model_type": "TABULAR_ML",
+    "mode": "full",
+    "applied": true,
+    "note": null
+  },
+  "dropped_before_training": {},
+  "sensitive_columns_in_model": {
+    "age": {
+      "categories": [
+        "protected_class"
+      ],
+      "domains": [
+        "hr",
+        "retail_banking"
+      ],
+      "matches": [
+        "age",
+        "age"
+      ],
+      "sources": [
+        "regex",
+        "registry"
+      ]
+    }
+  },
+  "status": {
+    "age": "reviewed: automatic fairness check"
+  },
+  "business_justified": {},
+  "fairness_reviews": {
+    "age": {
+      "completed": true,
+      "review_type": "automated_statistical_screen",
+      "status": "PASSED",
+      "kind": "numeric_binned",
+      "favorable_class": "1.0",
+      "reference_group": "26.7579-34.9854",
+      "worst_group": "34.9854-43.1997",
+      "disparate_impact_ratio": 0.9838,
+      "threshold": 0.8,
+      "flagged": false,
+      "pooled_disparate_impact": {
+        "disparate_impact_ratio": 0.9901721961635992,
+        "privileged_favorable_rate": 0.3400113980097321,
+        "unprivileged_favorable_rate": 0.3366698326879521,
+        "flagged": false
+      },
+      "n_test_rows": 91246,
+      "groups_skipped_too_small": [],
+      "reason": "[auto fairness check] column used as a model feature; held-out test split, 91246 rows, numeric_binned groups ['-18.5556-26.7579', '26.7579-34.9854', '34.9854-43.1997', '43.1997-210']; favourable outcome = '1.0'; reference group '26.7579-34.9854'; lowest disparate-impact ratio 0.984 (group '34.9854-43.1997') vs threshold 0.80 -> within threshold; per-group accuracy {'-18.5556-26.7579': 0.8987, '26.7579-34.9854': 0.8983, '34.9854-43.1997': 0.8943, '43.1997-210': 0.9025}."
+    }
+  },
+  "fairness_disparity": []
+}

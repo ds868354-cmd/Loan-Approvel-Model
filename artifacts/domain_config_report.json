@@ -1,0 +1,29 @@
+{
+  "model": {
+    "type": "TABULAR_ML",
+    "task": "classification",
+    "target_col": "target_loan_approved"
+  },
+  "industry": {
+    "applied": "retail_banking",
+    "confidence": null,
+    "detected": true,
+    "evidence": [],
+    "active_domains": [
+      "healthcare",
+      "finance",
+      "real_estate",
+      "hr",
+      "retail_banking"
+    ]
+  },
+  "sensitive_columns_found": {
+    "age": [
+      "protected_class"
+    ]
+  },
+  "sensitive_columns_dropped": [],
+  "target_bounds": null,
+  "language": null,
+  "applied_domain_config_file": "/content/domain_config.yaml"
+}

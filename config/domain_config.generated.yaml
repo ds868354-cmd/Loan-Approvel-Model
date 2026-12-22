@@ -1,0 +1,23 @@
+description: 'Generated for THIS dataset by Enterprise AI AutoML Pipeline 1.0.0 (column
+  names only, no values). Not read automatically: rename it to domain_config.yaml
+  to reuse it; the `dataset:` block makes a run on a different dataset ignore it.
+  Findings: domain_config_report.json.'
+dataset:
+  n_columns: 10
+  columns_sha256: 5b578e1f1d9dcf29eb7affadf406949e839054b0b8b4f5f6a2c6878542aecb8c
+  columns:
+  - account_balance
+  - age
+  - annual_income
+  - annual_income__log1p
+  - city
+  - constant_col
+  - credit_score
+  - credit_score_is_missing
+  - education__ord
+  - target_loan_approved
+domain:
+  industry: retail_banking
+  auto_drop_sensitive: false
+  keep_sensitive_columns: []
+  extra_sensitive_columns: []

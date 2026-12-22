@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "model_type": "TABULAR_ML",
+  "task": "classification",
+  "backends": {
+    "onnx": {
+      "n_rows": 300,
+      "row_errors": 0,
+      "first_error": null,
+      "max_difference": 4.1334795630731946e-07,
+      "mean_difference": 6.470537863921544e-08,
+      "difference_kind": "probability",
+      "mismatching_rows": 0,
+      "mismatching_row_indices": [],
+      "tolerance": {
+        "prob_tol": 0.001,
+        "label_mismatch_frac": 0.005
+      },
+      "status": "PASS",
+      "metrics": {
+        "deployed": {
+          "accuracy": 0.8733333333333333,
+          "f1_macro": 0.8451423603564443
+        },
+        "in_memory": {
+          "accuracy": 0.8733333333333333,
+          "f1_macro": 0.8451423603564443
+        }
+      }
+    }
+  },
+  "notes": [
+    "engineered columns (date parts, geo distance, frequency codes) are fed to the serving path as already-engineered values; log1p / ordinal / category-map expansions are re-derived by the serving path from their raw source columns"
+  ],
+  "tolerances": {
+    "prob_tol": 0.001,
+    "label_mismatch_frac": 0.005,
+    "reg_rel_tol": 0.001
+  },
+  "pinned_runtime_check": {
+    "ok": true,
+    "detail": "IR 10 / opsets within the pinned onnxruntime limits",
+    "pin": "onnxruntime==1.19.2"
+  },
+  "n_rows": 300,
+  "max_difference": 4.1334795630731946e-07,
+  "mean_difference": 6.470537863921544e-08,
+  "mismatching_rows": 0,
+  "resulting_metrics_via_deployed_path": {
+    "onnx": {
+      "accuracy": 0.8733333333333333,
+      "f1_macro": 0.8451423603564443
+    }
+  }
+}

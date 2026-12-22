@@ -1,0 +1,66 @@
+{
+  "note": "Automated statistical screen on the held-out test split (disparate-impact ratio + per-group accuracy). A column listed with completed=true is recorded as reviewed; completed=false stays unreviewed. Not a legal or human sign-off.",
+  "model_type": "TABULAR_ML",
+  "sensitive_columns_detected": [
+    "age"
+  ],
+  "reviews": {
+    "age": {
+      "completed": true,
+      "review_type": "automated_statistical_screen",
+      "status": "PASSED",
+      "kind": "numeric_binned",
+      "favorable_class": "1.0",
+      "reference_group": "26.7579-34.9854",
+      "worst_group": "34.9854-43.1997",
+      "disparate_impact_ratio": 0.9838,
+      "threshold": 0.8,
+      "flagged": false,
+      "groups": {
+        "-18.5556-26.7579": {
+          "rows": 22812,
+          "favorable_rate": 0.3375,
+          "accuracy": 0.8987,
+          "di_ratio_vs_reference": 0.9925
+        },
+        "26.7579-34.9854": {
+          "rows": 22811,
+          "favorable_rate": 0.34,
+          "accuracy": 0.8983,
+          "di_ratio_vs_reference": 1.0
+        },
+        "34.9854-43.1997": {
+          "rows": 22811,
+          "favorable_rate": 0.3345,
+          "accuracy": 0.8943,
+          "di_ratio_vs_reference": 0.9838
+        },
+        "43.1997-210": {
+          "rows": 22812,
+          "favorable_rate": 0.3381,
+          "accuracy": 0.9025,
+          "di_ratio_vs_reference": 0.9943
+        }
+      },
+      "pooled_disparate_impact": {
+        "disparate_impact_ratio": 0.9901721961635992,
+        "privileged_favorable_rate": 0.3400113980097321,
+        "unprivileged_favorable_rate": 0.3366698326879521,
+        "flagged": false
+      },
+      "n_test_rows": 91246,
+      "groups_skipped_too_small": [],
+      "reason": "[auto fairness check] column used as a model feature; held-out test split, 91246 rows, numeric_binned groups ['-18.5556-26.7579', '26.7579-34.9854', '34.9854-43.1997', '43.1997-210']; favourable outcome = '1.0'; reference group '26.7579-34.9854'; lowest disparate-impact ratio 0.984 (group '34.9854-43.1997') vs threshold 0.80 -> within threshold; per-group accuracy {'-18.5556-26.7579': 0.8987, '26.7579-34.9854': 0.8983, '34.9854-43.1997': 0.8943, '43.1997-210': 0.9025}."
+    }
+  },
+  "group_thresholds": {
+    "applied": false,
+    "base_threshold": 0.66,
+    "target": 0.82,
+    "val_min_di_before": 0.9699,
+    "flagged_before": [],
+    "reason": "no group is below the threshold on the validation split -- nothing to adjust"
+  },
+  "threshold_offsets": null,
+  "post_process_mitigated": false
+}
